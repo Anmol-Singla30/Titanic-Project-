@@ -11,6 +11,7 @@ df['Sex'] = df['Sex'].map({'male': 0, 'female':1})
 print(df.groupby('Sex')['Survived'].mean())
 
 df['Family'] = df['SibSp'] + df['Parch']
+df['IsAlone'] = (df['Family'] == 0).astype(int)
 
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
