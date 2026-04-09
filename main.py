@@ -8,7 +8,7 @@ df['Embarked'].fillna('S', inplace=True)
 
 df['Sex'] = df['Sex'].map({'male': 0, 'female':1})
 
-print(df['Survived'].value_counts())
+print(df.groupby('Sex')['Survived'].mean())
 
 df['Family'] = df['SibSp'] + df['Parch']
 
