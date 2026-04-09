@@ -13,15 +13,9 @@ print(df.groupby('Sex')['Survived'].mean())
 df['Family'] = df['SibSp'] + df['Parch']
 df['IsAlone'] = (df['Family'] == 0).astype(int)
 
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
+from sklearn.tree import DecisionTreeClassifier
 
-X = df[['Pclass', 'Sex', 'Age', 'Family']]
-y = df['Survived']
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
-
-model = LogisticRegression()
+model = DecisionTreeClassifier()
 model.fit(X_train, y_train)
 
 from sklearn.metrics import accuracy_score
